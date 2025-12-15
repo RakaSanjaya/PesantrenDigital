@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap');
+
+/* ============================================
+   DESIGN SYSTEM - PESANTREN DIGITAL PRO (MODERN)
+   ============================================ */
+
+:root {
+  /* Modern Palette - More Vibrant High Contrast */
+  --primary: #047857;       /* Emerald 700 - Darker for text contrast */
+  --primary-focus: #064E3B; /* Emerald 900 */
+  --primary-content: #ffffff;
+  --primary-light: #D1FAE5; /* Emerald 100 */
+  
+  --secondary: #10B981;     /* Emerald 500 */
+  --secondary-light: #ECFDF5;
+  
+  --accent: #F59E0B;        /* Amber 500 */
+  --accent-content: #ffffff;
+  --accent-light: #FFFBEB;
+  
+  /* Modern Gradients */
+  --gradient-primary: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+  --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  
+  /* Semantic Colors */
+  --success: #059669;
+  --success-light: #D1FAE5;
+  --danger: #DC2626;
+  --danger-light: #FEE2E2;
+  --warning: #D97706;
+  --warning-light: #FEF3C7;
+  --info: #2563EB;
+  --info-light: #DBEAFE;
+  
+  /* Neutrals - High Contrast Text */
+  --text-primary: #020617;  /* Slate 950 - Pitch Black */
+  --text-secondary: #334155; /* Slate 700 - Dark Grey */
+  --text-muted: #64748B;    /* Slate 500 - Mid Grey */
+  --background: #F8FAFC;    /* Slate 50 */
+  --card: #FFFFFF;
+  --border: #CBD5E1;        /* Slate 300 - Sharper borders */
+  
+  /* Modern Shadows - Crisper */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Darker shadow */
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.4);
+  
+  /* Border Radius */
+  --radius-sm: 0.5rem;   /* 8px */
+  --radius: 0.75rem;     /* 12px */
+  --radius-lg: 1.25rem;  /* 20px - More rounded */
+  --radius-xl: 1.75rem;  /* 28px */
+  --radius-full: 9999px;
+}
+
+/* DaisyUI Theme Override */
+@theme {
+  --color-primary: #059669;
+  --color-secondary: #10B981;
+  --color-accent: #F59E0B;
+  --color-neutral: #1E293B;
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F8FAFC;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --radius-btn: 0.75rem;
+  --radius-box: 1.25rem;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  /* Cleaner Background Pattern */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(5, 150, 105, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* Modern Card Styles - High Contrast */
+.card-custom {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(226, 232, 240, 0.8); /* Visible border */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+/* Glassmorphism Utilities - More Opaque for Legibility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.9); /* More opaque */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.95); /* Almost solid */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Modern Buttons */
+.btn-primary-custom {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  font-weight: 700;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.4);
+  filter: brightness(110%);
+}
+
+.btn-primary-custom:active {
+  transform: translateY(0);
+}
+
+/* Keypad Modern */
+.keypad-btn {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+
+.keypad-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary-focus);
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.keypad-btn:active {
+  transform: scale(0.95);
+}
+
+/* Status Badges - High Contrast */
+.badge-modern {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.badge-success {
+  background-color: #DCFCE7;
+  color: #14532D; /* Darker Text */
+}
+
+.badge-warning {
+  background-color: #FEF3C7;
+  color: #78350F;
+}
+
+.badge-danger {
+  background-color: #FEE2E2;
+  color: #7F1D1D;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+/* Islamic Pattern */
+.islamic-pattern {
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L35 10L30 20L25 10L30 0zM50 20L55 30L50 40L45 30L50 20zM10 20L15 30L10 40L5 30L10 20zM30 40L35 50L30 60L25 50L30 40z' fill='%23059669' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Gradient Text */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: var(--gradient-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  background: var(--danger);
+  border: 2px solid white;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
